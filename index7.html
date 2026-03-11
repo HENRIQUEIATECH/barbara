@@ -31,64 +31,7 @@
         }
 
         main { flex: 1; display: flex; flex-direction: column; align-items: center; width: 100%; }
-
-        #chat-output {
-            width: 100%; max-width: 1121px; padding: 20px;
-            box-sizing: border-box; flex: 1;
-        }
-
-        .input-wrapper {
-            width: 100%; display: flex; justify-content: center;
-            background-color: #ffffff; position: sticky; bottom: 60px;
-            padding: 20px 0; z-index: 10;
-        }
-
-        .input-container {
-            width: 100%; max-width: 1121px; display: flex; gap: 15px;
-            padding: 0 20px; box-sizing: border-box;
-        }
-
-        input[type="text"] {
-            flex: 1; padding: 18px; border: 1px solid #e0e0e0;
-            border-radius: 8px; font-size: 16px; outline: none;
-        }
-
-        button {
-            background-color: #03962a; color: white; border: none;
-            padding: 0 35px; border-radius: 8px; cursor: pointer;
-            font-weight: bold; text-transform: uppercase;
-        }
-
-        footer { text-align: center; padding: 20px; color: #202622; font-size: 12px; }
-
-        .msg-user { margin-bottom: 15px; font-weight: bold; color: #202622; }
-        .msg-oryz { margin-bottom: 30px; color: #03962a; line-height: 1.6; }
-        
-        .typing::after { content: '|'; animation: blink 0.7s infinite; }
-        @keyframes blink { 0%, 100% { opacity: 0; } 50% { opacity: 1; } }
-    </style>
-</head>
-<body>
-
-    <header>
-        <div class="header-container">
-            <a href="#" class="logo">ORYZ</a>
-            <nav>
-                <a href="#">Início</a>
-                <a href="#">Serviços</a>
-                <a href="#">Contato</a>
-            </nav>
-        </div>
-    </header>
-
-    <main>
-        <div id="chat-output">
-            <div class="msg-oryz"><strong>ORYZ:</strong> Motor pronto. Buscando arquivos .txt na pasta raiz.</div>
-        </div>
-
-        <div class="input-wrapper">
-            <div class="input-container">
-                <input type="text" id="user-input" placeholder="Digite o nome do assunto (ex: budismo)" autocomplete="off">
+d="user-input" placeholder="Digite o nome do assunto (ex: budismo)" autocomplete="off">
                 <button onclick="enviarPergunta()">Enviar</button>
             </div>
         </div>
@@ -97,52 +40,11 @@
     <footer>ORYZ &copy; 2026</footer>
 
     <script>
-        function typeWriter(elemento, texto, i = 0) {
-            if (i < texto.length) {
-                elemento.innerHTML += texto.charAt(i);
-                setTimeout(() => typeWriter(elemento, texto, i + 1), 15);
-                window.scrollTo(0, document.body.scrollHeight);
-            } else {
-                elemento.classList.remove('typing');
-            }
-        }
-
-        function formatarNomeArquivo(texto) {
-            // Transforma "Fale sobre Budismo" em "fale_sobre_budismo.txt"
-            return texto.toLowerCase().trim()
-                .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
-                .replace(/[^a-z0-9]/g, '_').replace(/_+/g, '_') + ".txt";
-        }
-
+        function 
         async function enviarPergunta() {
-            const input = document.getElementById('user-input');
-            const output = document.getElementById('chat-output');
-
-            if (input.value.trim() !== "") {
+            const input = documen
                 const pergunta = input.value;
-                const arquivoAlvo = formatarNomeArquivo(pergunta);
-
-                output.innerHTML += `<div class="msg-user">Você: ${pergunta}</div>`;
-                input.value = "";
-
-                const oryzDiv = document.createElement('div');
-                oryzDiv.className = 'msg-oryz typing';
-                oryzDiv.innerHTML = '<strong>ORYZ: </strong>';
-                output.appendChild(oryzDiv);
-
-                try {
-                    // O motor busca o arquivo na mesma pasta do HTML
-                    const response = await fetch(arquivoAlvo);
-                    
-                    if (response.ok) {
-                        const conteudo = await response.text();
-                        typeWriter(oryzDiv, conteudo);
-                    } else {
-                        typeWriter(oryzDiv, `Não encontrei o arquivo "${arquivoAlvo}" na minha base de dados.`);
-                    }
-                } catch (err) {
-                    typeWriter(oryzDiv, "Erro de segurança: O navegador impediu a leitura do arquivo local. Use o Firefox ou um servidor local (Live Server).");
-                }
+                con
             }
         }
 
