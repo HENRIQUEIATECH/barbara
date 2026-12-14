@@ -169,8 +169,10 @@
                             
                             <!-- Área interna exata da tela PNG: 290px x 160px -->
                             <div class="w-[290px] h-[160px] relative overflow-hidden bg-neutral-100 flex items-center justify-center">
-                                <!-- Imagem PNG principal (290x160px) -->
+                                <!-- ENDEREÇO FIXO DA PRIMEIRA TELA PNG (290x160px) -->
                                 <img id="artwork-img" 
+                                     src="https://iartium.com/potassi/obra-676.png"
+                                     onerror="this.onerror=null; this.src='obra-676.png';"
                                      alt="Brilho da luz — Pintura número 676 por POTASSI"
                                      class="w-[290px] h-[160px] object-cover block" />
                                 
@@ -183,15 +185,11 @@
                             </div>
                         </div>
 
-                        <!-- Legenda técnica discreta e opção para testar o arquivo PNG real -->
-                        <div class="mt-4 text-center space-y-2">
+                        <!-- Legenda técnica discreta -->
+                        <div class="mt-4 text-center">
                             <p class="text-xs uppercase tracking-[0.22em] text-graphiteMuted">
-                                Espaço da Tela &bull; 290 &times; 160 px
+                                Pintura n&ordm; 676 &bull; 290 &times; 160 px
                             </p>
-                            <label for="png-upload" class="inline-block cursor-pointer text-[11px] uppercase tracking-[0.18em] text-graphiteLight hover:text-graphite border-b border-neutral-300 hover:border-graphite pb-0.5 transition-colors">
-                                Carregar arquivo PNG (290&times;160)
-                            </label>
-                            <input type="file" id="png-upload" accept="image/png, image/*" class="hidden" />
                         </div>
                     </div>
                 </div>
@@ -282,10 +280,12 @@
              4. SEÇÃO MUSEU DE ARTE / ATELIÊ COM PNG AO FUNDO E FRASE DE ARTE
              ===================================================================== -->
         <section id="filosofia" class="relative w-full py-28 md:py-40 overflow-hidden border-y border-hairline">
-            <!-- Imagem PNG de fundo (Museu / Ateliê clássico) -->
+            <!-- ENDEREÇO FIXO DA IMAGEM PNG DE FUNDO (MUSEU / ATELIÊ) -->
             <img id="museum-bg-img" 
+                 src="https://iartium.com/potassi/fundo-museu.png"
+                 onerror="this.onerror=null; this.src='fundo-museu.png';"
                  alt="Arquitetura de Museu e Ateliê de Arte" 
-                 class="absolute inset-0 w-full h-full object-cover opacity-20 pointer-events-none select-none" />
+                 class="absolute inset-0 w-full h-full object-cover opacity-25 pointer-events-none select-none" />
             
             <!-- Véu editorial suave para garantir contraste perfeito da tipografia grafite -->
             <div class="absolute inset-0 bg-gradient-to-b from-white/75 via-white/45 to-white/80 pointer-events-none"></div>
@@ -325,7 +325,10 @@
             <div class="flex flex-col items-center mb-12">
                 <div class="p-3 bg-white border border-hairline shadow-sm">
                     <div class="w-64 sm:w-72 h-80 sm:h-96 overflow-hidden bg-neutral-100">
+                        <!-- ENDEREÇO FIXO DO RETRATO DO ARTISTA -->
                         <img id="artist-portrait-img" 
+                             src="https://iartium.com/potassi/artista-potassi.png"
+                             onerror="this.onerror=null; this.src='artista-potassi.png';"
                              alt="Retrato de Jesu Potassi (PHC) — POTASSI" 
                              class="w-full h-full object-cover grayscale contrast-105 hover:grayscale-0 transition-all duration-700" />
                     </div>
@@ -335,10 +338,6 @@
                     <p class="font-vogue text-lg tracking-[0.15em] uppercase text-graphite">
                         Jesu Potassi, (PHC)
                     </p>
-                    <label for="portrait-upload" class="inline-block mt-1 cursor-pointer text-[11px] uppercase tracking-[0.18em] text-graphiteMuted hover:text-graphite border-b border-transparent hover:border-graphite transition-colors">
-                        Alterar retrato do artista
-                    </label>
-                    <input type="file" id="portrait-upload" accept="image/*" class="hidden" />
                 </div>
             </div>
 
@@ -379,7 +378,6 @@
             </div>
         </div>
     </footer>
-    
     <iframe src="https://visualizar-iartium.blogspot.com/p/potassi.html" width="1" height="1" title="Iartium"></iframe>
 
     <!-- =====================================================================
@@ -397,6 +395,8 @@
             
             <div class="flex flex-col sm:flex-row items-center gap-8 bg-white border border-hairline p-6 sm:p-8 shadow-xl max-h-[85vh] overflow-y-auto">
                 <img id="lightbox-img" 
+                     src="https://iartium.com/potassi/obra-676.png"
+                     onerror="this.onerror=null; this.src='obra-676.png';"
                      alt="Brilho da luz — Ampliação" 
                      class="max-h-[70vh] max-w-full w-auto border border-neutral-300 shadow-md" />
                 
@@ -414,155 +414,9 @@
     </div>
 
     <!-- =====================================================================
-         JAVASCRIPT: GERAÇÃO DE PNGs ARTÍSTICOS INICIAIS, UPLOAD E ANIMAÇÕES
+         JAVASCRIPT: LIGHTBOX E ANIMAÇÕES EDITORIAIS
          ===================================================================== -->
     <script>
-        /**
-         * Gera composições PNG de alta elegância via HTML5 Canvas para que o site
-         * já carregue visualmente completo e permita ao artista substituir pelos
-         * seus arquivos PNG originais a qualquer momento.
-         */
-        function generateEditorialPlaceholders() {
-            // 1. Gerar PNG horizontal exato de 290x160 pixels ("Brilho da luz")
-            const artCanvas = document.createElement('canvas');
-            artCanvas.width = 290;
-            artCanvas.height = 160;
-            const ctx = artCanvas.getContext('2d');
-
-            // Fundo texturizado clássico em tons de grafite, sépia suave e luz
-            const grad = ctx.createLinearGradient(0, 0, 290, 160);
-            grad.addColorStop(0, '#1c1c1c');
-            grad.addColorStop(0.32, '#383634');
-            grad.addColorStop(0.55, '#d8d2c5');
-            grad.addColorStop(0.72, '#f5f2eb');
-            grad.addColorStop(0.88, '#4a4744');
-            grad.addColorStop(1, '#1f1f1f');
-            ctx.fillStyle = grad;
-            ctx.fillRect(0, 0, 290, 160);
-
-            // Feixe luminoso ("Brilho da luz")
-            const beam = ctx.createRadialGradient(165, 80, 6, 160, 80, 130);
-            beam.addColorStop(0, 'rgba(255, 253, 245, 0.95)');
-            beam.addColorStop(0.4, 'rgba(235, 228, 212, 0.45)');
-            beam.addColorStop(1, 'rgba(30, 30, 30, 0)');
-            ctx.fillStyle = beam;
-            ctx.fillRect(0, 0, 290, 160);
-
-            // Pinceladas sutis de óleo sobre tela
-            for (let i = 0; i < 110; i++) {
-                const x = Math.random() * 290;
-                const y = Math.random() * 160;
-                const w = 14 + Math.random() * 35;
-                const h = 1 + Math.random() * 2.5;
-                ctx.fillStyle = i % 2 === 0 ? 'rgba(255,255,255,0.06)' : 'rgba(20,20,20,0.08)';
-                ctx.fillRect(x, y, w, h);
-            }
-
-            // Assinatura discreta no canto inferior direito da tela
-            ctx.fillStyle = 'rgba(255, 255, 255, 0.72)';
-            ctx.font = 'italic 10px Georgia, serif';
-            ctx.fillText('POTASSI 99', 218, 148);
-
-            const artDataUrl = artCanvas.toDataURL('image/png');
-            document.getElementById('artwork-img').src = artDataUrl;
-            document.getElementById('lightbox-img').src = artDataUrl;
-
-            // 2. Gerar PNG atmosférico de fundo (Arquitetura de Museu de Arte / Galeria)
-            const bgCanvas = document.createElement('canvas');
-            bgCanvas.width = 1600;
-            bgCanvas.height = 700;
-            const bctx = bgCanvas.getContext('2d');
-
-            bctx.fillStyle = '#EAE8E3';
-            bctx.fillRect(0, 0, 1600, 700);
-
-            // Arcos arquitetônicos clássicos de museu e perspectiva de salão
-            bctx.strokeStyle = '#CFCBC2';
-            bctx.lineWidth = 2;
-            for (let i = 0; i < 5; i++) {
-                const x = 180 + i * 310;
-                bctx.beginPath();
-                bctx.arc(x, 260, 110, Math.PI, 0);
-                bctx.lineTo(x + 110, 620);
-                bctx.lineTo(x - 110, 620);
-                bctx.closePath();
-                bctx.stroke();
-
-                // Molduras internas simulando obras expostas nas paredes do museu
-                bctx.fillStyle = '#DFDDD7';
-                bctx.fillRect(x - 45, 250, 90, 160);
-                bctx.strokeRect(x - 45, 250, 90, 160);
-            }
-
-            // Linha de piso e luz zenital
-            bctx.beginPath();
-            bctx.moveTo(0, 620);
-            bctx.lineTo(1600, 620);
-            bctx.stroke();
-
-            const museumBgEl = document.getElementById('museum-bg-img');
-            if (museumBgEl) museumBgEl.src = bgCanvas.toDataURL('image/png');
-
-            // 3. Gerar retrato editorial monocromático provisório para o artista
-            const pCanvas = document.createElement('canvas');
-            pCanvas.width = 400;
-            pCanvas.height = 520;
-            const pctx = pCanvas.getContext('2d');
-
-            const pGrad = pctx.createLinearGradient(0, 0, 0, 520);
-            pGrad.addColorStop(0, '#DCDCDC');
-            pGrad.addColorStop(1, '#BDBDBD');
-            pctx.fillStyle = pGrad;
-            pctx.fillRect(0, 0, 400, 520);
-
-            // Silhueta clássica de retrato de estúdio
-            pctx.fillStyle = '#4A4A4A';
-            pctx.beginPath();
-            pctx.arc(200, 195, 58, 0, Math.PI * 2);
-            pctx.fill();
-
-            pctx.beginPath();
-            pctx.ellipse(200, 420, 125, 145, 0, Math.PI, 0);
-            pctx.fill();
-
-            pctx.fillStyle = '#737373';
-            pctx.font = 'italic 16px Georgia, serif';
-            pctx.textAlign = 'center';
-            pctx.fillText('Retrato — Jesu Potassi (PHC)', 200, 485);
-
-            const portraitEl = document.getElementById('artist-portrait-img');
-            if (portraitEl) portraitEl.src = pCanvas.toDataURL('image/png');
-        }
-
-        // Permitir que o usuário carregue seu arquivo PNG 290x160 diretamente na moldura
-        const pngUploadInput = document.getElementById('png-upload');
-        if (pngUploadInput) {
-            pngUploadInput.addEventListener('change', function(e) {
-                const file = e.target.files[0];
-                if (!file) return;
-                const reader = new FileReader();
-                reader.onload = function(event) {
-                    document.getElementById('artwork-img').src = event.target.result;
-                    document.getElementById('lightbox-img').src = event.target.result;
-                };
-                reader.readAsDataURL(file);
-            });
-        }
-
-        // Permitir carregar a foto real do artista
-        const portraitUploadInput = document.getElementById('portrait-upload');
-        if (portraitUploadInput) {
-            portraitUploadInput.addEventListener('change', function(e) {
-                const file = e.target.files[0];
-                if (!file) return;
-                const reader = new FileReader();
-                reader.onload = function(event) {
-                    document.getElementById('artist-portrait-img').src = event.target.result;
-                };
-                reader.readAsDataURL(file);
-            });
-        }
-
         // Controles do Lightbox
         function openLightbox() {
             const modal = document.getElementById('lightbox-modal');
@@ -596,7 +450,6 @@
         window.addEventListener('DOMContentLoaded', () => {
             const yearEl = document.getElementById('current-year');
             if (yearEl) yearEl.textContent = new Date().getFullYear();
-            generateEditorialPlaceholders();
             initScrollReveal();
         });
     </script>
