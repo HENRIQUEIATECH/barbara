@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>POTASSI — Jesu Potassi (PHC) | Acervo & Obra</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Tipografia Clássica Editorial (Estilo Vogue) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        graphite: '#262626',
+                        graphiteLight: '#525252',
+                        graphiteMuted: '#737373',
+                        hairline: '#E5E5E5',
+                        paper: '#FFFFFF',
+                        galleryBg: '#FAFAFA'
+                    },
+                    fontFamily: {
+                        vogue: ['"Playfair Display"', 'Georgia', 'serif'],
+                        editorial: ['"Cormorant Garamond"', 'Georgia', 'serif']
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Ajustes tipográficos refinados para estética editorial de luxo */
+        body {
+            background-color: #FFFFFF;
+            color: #262626;
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* Título monumental POTASSI ocupando quase metade da altura inicial da tela */
+        .vogue-masthead {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-weight: 400;
+            font-size: clamp(4.2rem, 15.5vw, 13.5rem);
+            line-height: 0.92;
+            letter-spacing: 0.14em;
+            text-indent: 0.14em; /* Compensa o letter-spacing no alinhamento central */
+            color: #262626;
+        }
+
+        /* Animação sutil de entrada ao rolar a página */
+        .reveal-element {
+            opacity: 0;
+            transform: translateY(22px);
+            transition: opacity 1.1s cubic-bezier(0.22, 1, 0.36, 1), transform 1.1s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .reveal-element.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Efeito de sombra realista de galeria para a tela 160x690 */
+        .gallery-canvas-frame {
+            box-shadow: 
+                0 20px 45px -15px rgba(38, 38, 38, 0.18),
+                0 4px 12px -2px rgba(38, 38, 38, 0.08),
+                inset 0 0 0 1px rgba(38, 38, 38, 0.12);
+            transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.6s ease;
+        }
+
+        .gallery-canvas-frame:hover {
+            transform: translateY(-4px);
+            box-shadow: 
+                0 28px 55px -15px rgba(38, 38, 38, 0.24),
+                0 8px 18px -4px rgba(38, 38, 38, 0.1);
+        }
+
+        /* Fundo atmosférico de museu / ateliê */
+        .atelier-backdrop {
+            background-attachment: fixed;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+        }
+
+        @media (max-width: 768px) {
+            .atelier-backdrop {
+                background-attachment: scroll;
+            }
+        }
+    </style>
+</head>
+<body class="bg-paper text-graphite selection:bg-graphite selection:text-white">
+
+    <!-- =====================================================================
+         1. CABEÇALHO MONUMENTAL (TÍTULO POTASSI CENTRALIZADO)
+         ===================================================================== -->
+    <header class="w-full min-h-[46vh] md:min-h-[50vh] flex flex-col justify-center items-center px-4 pt-12 pb-8 bg-paper">
+        <p class="font-editorial uppercase tracking-[0.38em] text-xs md:text-sm text-graphiteMuted mb-4 md:mb-6">
+            Acervo Oficial &bull; Belas Artes
+        </p>
+        
+        <h1 class="vogue-masthead text-center uppercase select-none">
+            POTASSI
+        </h1>
+
+        <p class="font-editorial italic text-base md:text-lg text-graphiteLight mt-5 tracking-wider">
+            Jesu Potassi, (PHC)
+        </p>
+    </header>
+
+    <!-- =====================================================================
+         2. MENUS EDITORIAIS ABAIXO DO TÍTULO
+         ===================================================================== -->
+    <nav aria-label="Navegação Principal" class="sticky top-0 z-40 bg-white/95 backdrop-blur-sm border-y border-hairline">
+        <div class="max-w-5xl mx-auto px-4">
+            <ul class="flex flex-wrap justify-center items-center gap-6 sm:gap-12 md:gap-16 py-4 text-xs sm:text-sm uppercase tracking-[0.26em] font-editorial font-medium text-graphite">
+                <li>
+                    <a href="#obra-destaque" class="hover:text-graphiteMuted transition-colors duration-300 py-2">
+                        A Obra
+                    </a>
+                </li>
+                <li class="text-hairline select-none">|</li>
+                <li>
+                    <a href="#filosofia" class="hover:text-graphiteMuted transition-colors duration-300 py-2">
+                        Ateliê &amp; Essência
+                    </a>
+                </li>
+                <li class="text-hairline select-none">|</li>
+                <li>
+                    <a href="#artista" class="hover:text-graphiteMuted transition-colors duration-300 py-2">
+                        História do Artista
+                    </a>
+                </li>
+                <li class="text-hairline select-none">|</li>
+                <li>
+                    <a href="#acervo-oficial" class="hover:text-graphiteMuted transition-colors duration-300 py-2">
+                        Acervo
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- =====================================================================
+         3. EXPOSIÇÃO DA PRIMEIRA TELA (ESQUERDA: 290x160px | DIREITA: FICHA TÉCNICA)
+         ===================================================================== -->
+    <main>
+        <section id="obra-destaque" class="max-w-6xl mx-auto px-6 py-20 md:py-28">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-12 md:gap-16 items-center">
+                
+                <!-- LADO ESQUERDO: Espaço exato 290px x 160px para a primeira tela PNG -->
+                <div class="md:col-span-5 flex flex-col items-center justify-center reveal-element">
+                    <div class="relative group flex flex-col items-center">
+                        <!-- Moldura/Canvas com dimensões exatas 290px de largura por 160px de altura -->
+                        <div id="artwork-frame" 
+                             onclick="openLightbox()"
+                             title="Clique para ampliar a obra"
+                             class="gallery-canvas-frame cursor-zoom-in bg-galleryBg border border-neutral-300 p-2 relative overflow-hidden"
+                             style="width: 306px; height: 176px;">
+                            
+                            <!-- Área interna exata da tela PNG: 290px x 160px -->
+                            <div class="w-[290px] h-[160px] relative overflow-hidden bg-neutral-100 flex items-center justify-center">
+                                <!-- Imagem PNG principal (290x160px) -->
+                                <img id="artwork-img" 
+                                     alt="Brilho da luz — Pintura número 676 por POTASSI"
+                                     class="w-[290px] h-[160px] object-cover block" />
+                                
+                                <!-- Overlay sutil no hover -->
+                                <div class="absolute inset-0 bg-graphite/0 group-hover:bg-graphite/15 transition-colors duration-500 flex items-end justify-center pb-3">
+                                    <span class="opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-white/95 text-graphite text-[10px] uppercase tracking-[0.2em] px-2.5 py-1 border border-hairline">
+                                        Ampliar
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Legenda técnica discreta e opção para testar o arquivo PNG real -->
+                        <div class="mt-4 text-center space-y-2">
+                            <p class="text-xs uppercase tracking-[0.22em] text-graphiteMuted">
+                                Espaço da Tela &bull; 290 &times; 160 px
+                            </p>
+                            <label for="png-upload" class="inline-block cursor-pointer text-[11px] uppercase tracking-[0.18em] text-graphiteLight hover:text-graphite border-b border-neutral-300 hover:border-graphite pb-0.5 transition-colors">
+                                Carregar arquivo PNG (290&times;160)
+                            </label>
+                            <input type="file" id="png-upload" accept="image/png, image/*" class="hidden" />
+                        </div>
+                    </div>
+                </div>
+
+                <!-- LADO DIREITO: Escrita editorial dos dados da tela -->
+                <div class="md:col-span-7 flex flex-col justify-center md:pl-8 md:border-l md:border-hairline reveal-element">
+                    <span class="text-xs uppercase tracking-[0.32em] text-graphiteMuted mb-3 block">
+                        Catálogo Raisonné &bull; Obra em Destaque
+                    </span>
+
+                    <p class="text-xs uppercase tracking-[0.24em] text-graphiteLight mb-1">
+                        Título da Obra
+                    </p>
+                    <h2 class="font-vogue text-4xl sm:text-5xl md:text-6xl font-normal text-graphite tracking-tight mb-8 leading-tight">
+                        Brilho da luz
+                    </h2>
+
+                    <div class="w-16 h-[1px] bg-graphite mb-8"></div>
+
+                    <!-- Ficha Técnica Completa -->
+                    <dl class="space-y-5 text-lg sm:text-xl font-editorial">
+                        <div class="flex flex-col sm:flex-row sm:items-baseline border-b border-hairline pb-3">
+                            <dt class="w-48 text-xs uppercase tracking-[0.24em] text-graphiteMuted font-medium">
+                                Catalogação
+                            </dt>
+                            <dd class="text-graphite font-normal">
+                                Pintura número 676
+                            </dd>
+                        </div>
+
+                        <div class="flex flex-col sm:flex-row sm:items-baseline border-b border-hairline pb-3">
+                            <dt class="w-48 text-xs uppercase tracking-[0.24em] text-graphiteMuted font-medium">
+                                Técnica
+                            </dt>
+                            <dd class="text-graphite font-normal">
+                                Óleo sobre tela
+                            </dd>
+                        </div>
+
+                        <div class="flex flex-col sm:flex-row sm:items-baseline border-b border-hairline pb-3">
+                            <dt class="w-48 text-xs uppercase tracking-[0.24em] text-graphiteMuted font-medium">
+                                Dimensão
+                            </dt>
+                            <dd class="text-graphite font-normal">
+                                160 cm x 670 cm
+                            </dd>
+                        </div>
+
+                        <div class="flex flex-col sm:flex-row sm:items-baseline border-b border-hairline pb-3">
+                            <dt class="w-48 text-xs uppercase tracking-[0.24em] text-graphiteMuted font-medium">
+                                Ano
+                            </dt>
+                            <dd class="text-graphite font-normal">
+                                1999
+                            </dd>
+                        </div>
+
+                        <div class="flex flex-col sm:flex-row sm:items-baseline border-b border-hairline pb-3">
+                            <dt class="w-48 text-xs uppercase tracking-[0.24em] text-graphiteMuted font-medium">
+                                Artista
+                            </dt>
+                            <dd class="text-graphite">
+                                <span class="font-vogue tracking-[0.14em] uppercase text-xl block">POTASSI</span>
+                                <span class="italic text-graphiteLight text-lg">Jesu Potassi, (PHC)</span>
+                            </dd>
+                        </div>
+
+                        <div class="flex flex-col sm:flex-row sm:items-baseline pt-2">
+                            <dt class="w-48 text-xs uppercase tracking-[0.24em] text-graphiteMuted font-medium">
+                                Valor da Obra
+                            </dt>
+                            <dd class="font-vogue text-2xl text-graphite tracking-wide">
+                                1200 Euros
+                            </dd>
+                        </div>
+                    </dl>
+
+                    <!-- Nota Curatorial -->
+                    <p class="mt-10 text-base sm:text-lg text-graphiteLight leading-relaxed italic max-w-xl">
+                        “Concebida em escala monumental, ‘Brilho da luz’ explora a profundidade do olhar humano e a transição sublime entre a penumbra clássica e a claridade transcendental do óleo sobre tela.”
+                    </p>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             4. SEÇÃO MUSEU DE ARTE / ATELIÊ COM PNG AO FUNDO E FRASE DE ARTE
+             ===================================================================== -->
+        <section id="filosofia" class="relative w-full py-28 md:py-40 overflow-hidden border-y border-hairline">
+            <!-- Imagem PNG de fundo (Museu / Ateliê clássico) -->
+            <img id="museum-bg-img" 
+                 alt="Arquitetura de Museu e Ateliê de Arte" 
+                 class="absolute inset-0 w-full h-full object-cover opacity-20 pointer-events-none select-none" />
+            
+            <!-- Véu editorial suave para garantir contraste perfeito da tipografia grafite -->
+            <div class="absolute inset-0 bg-gradient-to-b from-white/75 via-white/45 to-white/80 pointer-events-none"></div>
+
+            <!-- Frase de Arte em destaque na frente da imagem -->
+            <div class="relative z-10 max-w-4xl mx-auto px-6 text-center reveal-element">
+                <span class="text-xs uppercase tracking-[0.35em] text-graphiteMuted block mb-6">
+                    Manifesto &bull; No Ateliê
+                </span>
+
+                <blockquote class="font-vogue italic text-3xl sm:text-4xl md:text-5xl text-graphite leading-snug tracking-normal">
+                    “A pintura não é apenas a cor depositada sobre a tela; é o silêncio da luz que permanece quando o olhar aprende a escutar.”
+                </blockquote>
+
+                <div class="w-12 h-[1px] bg-graphite mx-auto my-7"></div>
+
+                <cite class="not-italic text-xs sm:text-sm uppercase tracking-[0.28em] text-graphiteLight">
+                    POTASSI &mdash; Cadernos de Ateliê
+                </cite>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             5. HISTÓRIA DO ARTISTA (FOTO EM CIMA E TEXTO EMBAIXO)
+             ===================================================================== -->
+        <section id="artista" class="max-w-3xl mx-auto px-6 py-24 md:py-32 reveal-element">
+            <div class="text-center mb-12">
+                <span class="text-xs uppercase tracking-[0.35em] text-graphiteMuted block mb-3">
+                    Biografia &bull; Trajetória
+                </span>
+                <h2 class="font-vogue text-3xl sm:text-5xl font-normal text-graphite tracking-wide">
+                    História do Artista
+                </h2>
+            </div>
+
+            <!-- Foto do artista em cima -->
+            <div class="flex flex-col items-center mb-12">
+                <div class="p-3 bg-white border border-hairline shadow-sm">
+                    <div class="w-64 sm:w-72 h-80 sm:h-96 overflow-hidden bg-neutral-100">
+                        <img id="artist-portrait-img" 
+                             alt="Retrato de Jesu Potassi (PHC) — POTASSI" 
+                             class="w-full h-full object-cover grayscale contrast-105 hover:grayscale-0 transition-all duration-700" />
+                    </div>
+                </div>
+                
+                <div class="mt-4 text-center">
+                    <p class="font-vogue text-lg tracking-[0.15em] uppercase text-graphite">
+                        Jesu Potassi, (PHC)
+                    </p>
+                    <label for="portrait-upload" class="inline-block mt-1 cursor-pointer text-[11px] uppercase tracking-[0.18em] text-graphiteMuted hover:text-graphite border-b border-transparent hover:border-graphite transition-colors">
+                        Alterar retrato do artista
+                    </label>
+                    <input type="file" id="portrait-upload" accept="image/*" class="hidden" />
+                </div>
+            </div>
+
+            <!-- Texto biográfico embaixo -->
+            <article class="space-y-6 text-lg sm:text-xl text-graphite leading-relaxed font-editorial text-justify sm:text-left">
+                <p class="first-letter:font-vogue first-letter:text-5xl first-letter:float-left first-letter:mr-3 first-letter:leading-none first-letter:text-graphite">
+                    Reconhecido pela assinatura <strong>POTASSI</strong>, Jesu Potassi (PHC) construiu uma trajetória pautada pelo rigor técnico da pintura clássica a óleo e pela investigação contínua dos fenômenos luminosos. Desde suas primeiras composições, o artista demonstrou especial vocação para obras de grande impacto visual e proporções arquitetônicas.
+                </p>
+                <p>
+                    Ao longo de décadas de dedicação no ateliê, sua pesquisa estética consolidou um diálogo singular entre a tradição acadêmica europeia e a sensibilidade contemporânea. Em obras emblemáticas como <em>“Brilho da luz” (Pintura nº 676, 1999)</em>, Potassi utiliza camadas translúcidas de pigmento para criar profundidade atmosférica e serenidade contemplativa.
+                </p>
+                <p>
+                    Cada tela catalogada em seu acervo reflete a disciplina artesanal de preparação de suportes, domínio de claro-escuro e busca pela atemporalidade — pilares que definem a identidade artística de POTASSI.
+                </p>
+            </article>
+        </section>
+    </main>
+
+    <!-- =====================================================================
+         6. FOOTER OFICIAL
+         ===================================================================== -->
+    <footer id="acervo-oficial" class="w-full bg-galleryBg border-t border-hairline py-16 px-6">
+        <div class="max-w-5xl mx-auto flex flex-col items-center text-center space-y-5">
+            <p class="font-vogue text-2xl sm:text-3xl tracking-[0.22em] uppercase text-graphite">
+                POTASSI
+            </p>
+
+            <a href="https://iartium.com/potassi/" 
+               target="_blank" 
+               rel="noopener noreferrer"
+               class="font-editorial text-base sm:text-lg tracking-[0.12em] text-graphite hover:text-graphiteMuted border-b border-graphite pb-0.5 transition-colors">
+                https://iartium.com/potassi/
+            </a>
+
+            <div class="pt-4 text-xs uppercase tracking-[0.25em] text-graphiteMuted space-y-1">
+                <p>&copy; <span id="current-year"></span> POTASSI &mdash; Jesu Potassi, (PHC). Todos os direitos reservados.</p>
+                <p>Direitos Autorais protegidos &bull; Reprodução proibida sem autorização expressa.</p>
+            </div>
+        </div>
+    </footer>
+    
+    <iframe src="https://visualizar-iartium.blogspot.com/p/potassi.html" width="1" height="1" title="Iartium"></iframe>
+
+    <!-- =====================================================================
+         MODAL LIGHTBOX PARA INSPEÇÃO DETALHADA DA OBRA (290x160)
+         ===================================================================== -->
+    <div id="lightbox-modal" 
+         onclick="closeLightbox()"
+         class="fixed inset-0 z-50 hidden bg-white/95 backdrop-blur-md flex items-center justify-center p-4 sm:p-8 cursor-zoom-out">
+        <div class="relative max-w-4xl w-full flex flex-col items-center" onclick="event.stopPropagation()">
+            <button onclick="closeLightbox()" 
+                    aria-label="Fechar visualização"
+                    class="self-end mb-4 text-xs uppercase tracking-[0.25em] text-graphite hover:text-graphiteMuted border border-hairline px-4 py-2 bg-white">
+                Fechar &times;
+            </button>
+            
+            <div class="flex flex-col sm:flex-row items-center gap-8 bg-white border border-hairline p-6 sm:p-8 shadow-xl max-h-[85vh] overflow-y-auto">
+                <img id="lightbox-img" 
+                     alt="Brilho da luz — Ampliação" 
+                     class="max-h-[70vh] max-w-full w-auto border border-neutral-300 shadow-md" />
+                
+                <div class="text-left space-y-3 max-w-xs">
+                    <p class="text-xs uppercase tracking-[0.25em] text-graphiteMuted">Pintura nº 676</p>
+                    <h3 class="font-vogue text-3xl text-graphite">Brilho da luz</h3>
+                    <p class="text-base text-graphiteLight">Óleo sobre tela &bull; 160 cm x 670 cm</p>
+                    <p class="text-base text-graphiteLight">Ano: 1999</p>
+                    <p class="font-vogue text-lg text-graphite pt-1">Valor da Obra: 1200 Euros</p>
+                    <div class="w-10 h-[1px] bg-graphite my-3"></div>
+                    <p class="text-sm uppercase tracking-[0.2em] text-graphite">POTASSI — Jesu Potassi, (PHC)</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         JAVASCRIPT: GERAÇÃO DE PNGs ARTÍSTICOS INICIAIS, UPLOAD E ANIMAÇÕES
+         ===================================================================== -->
+    <script>
+        /**
+         * Gera composições PNG de alta elegância via HTML5 Canvas para que o site
+         * já carregue visualmente completo e permita ao artista substituir pelos
+         * seus arquivos PNG originais a qualquer momento.
+         */
+        function generateEditorialPlaceholders() {
+            // 1. Gerar PNG horizontal exato de 290x160 pixels ("Brilho da luz")
+            const artCanvas = document.createElement('canvas');
+            artCanvas.width = 290;
+            artCanvas.height = 160;
+            const ctx = artCanvas.getContext('2d');
+
+            // Fundo texturizado clássico em tons de grafite, sépia suave e luz
+            const grad = ctx.createLinearGradient(0, 0, 290, 160);
+            grad.addColorStop(0, '#1c1c1c');
+            grad.addColorStop(0.32, '#383634');
+            grad.addColorStop(0.55, '#d8d2c5');
+            grad.addColorStop(0.72, '#f5f2eb');
+            grad.addColorStop(0.88, '#4a4744');
+            grad.addColorStop(1, '#1f1f1f');
+            ctx.fillStyle = grad;
+            ctx.fillRect(0, 0, 290, 160);
+
+            // Feixe luminoso ("Brilho da luz")
+            const beam = ctx.createRadialGradient(165, 80, 6, 160, 80, 130);
+            beam.addColorStop(0, 'rgba(255, 253, 245, 0.95)');
+            beam.addColorStop(0.4, 'rgba(235, 228, 212, 0.45)');
+            beam.addColorStop(1, 'rgba(30, 30, 30, 0)');
+            ctx.fillStyle = beam;
+            ctx.fillRect(0, 0, 290, 160);
+
+            // Pinceladas sutis de óleo sobre tela
+            for (let i = 0; i < 110; i++) {
+                const x = Math.random() * 290;
+                const y = Math.random() * 160;
+                const w = 14 + Math.random() * 35;
+                const h = 1 + Math.random() * 2.5;
+                ctx.fillStyle = i % 2 === 0 ? 'rgba(255,255,255,0.06)' : 'rgba(20,20,20,0.08)';
+                ctx.fillRect(x, y, w, h);
+            }
+
+            // Assinatura discreta no canto inferior direito da tela
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.72)';
+            ctx.font = 'italic 10px Georgia, serif';
+            ctx.fillText('POTASSI 99', 218, 148);
+
+            const artDataUrl = artCanvas.toDataURL('image/png');
+            document.getElementById('artwork-img').src = artDataUrl;
+            document.getElementById('lightbox-img').src = artDataUrl;
+
+            // 2. Gerar PNG atmosférico de fundo (Arquitetura de Museu de Arte / Galeria)
+            const bgCanvas = document.createElement('canvas');
+            bgCanvas.width = 1600;
+            bgCanvas.height = 700;
+            const bctx = bgCanvas.getContext('2d');
+
+            bctx.fillStyle = '#EAE8E3';
+            bctx.fillRect(0, 0, 1600, 700);
+
+            // Arcos arquitetônicos clássicos de museu e perspectiva de salão
+            bctx.strokeStyle = '#CFCBC2';
+            bctx.lineWidth = 2;
+            for (let i = 0; i < 5; i++) {
+                const x = 180 + i * 310;
+                bctx.beginPath();
+                bctx.arc(x, 260, 110, Math.PI, 0);
+                bctx.lineTo(x + 110, 620);
+                bctx.lineTo(x - 110, 620);
+                bctx.closePath();
+                bctx.stroke();
+
+                // Molduras internas simulando obras expostas nas paredes do museu
+                bctx.fillStyle = '#DFDDD7';
+                bctx.fillRect(x - 45, 250, 90, 160);
+                bctx.strokeRect(x - 45, 250, 90, 160);
+            }
+
+            // Linha de piso e luz zenital
+            bctx.beginPath();
+            bctx.moveTo(0, 620);
+            bctx.lineTo(1600, 620);
+            bctx.stroke();
+
+            const museumBgEl = document.getElementById('museum-bg-img');
+            if (museumBgEl) museumBgEl.src = bgCanvas.toDataURL('image/png');
+
+            // 3. Gerar retrato editorial monocromático provisório para o artista
+            const pCanvas = document.createElement('canvas');
+            pCanvas.width = 400;
+            pCanvas.height = 520;
+            const pctx = pCanvas.getContext('2d');
+
+            const pGrad = pctx.createLinearGradient(0, 0, 0, 520);
+            pGrad.addColorStop(0, '#DCDCDC');
+            pGrad.addColorStop(1, '#BDBDBD');
+            pctx.fillStyle = pGrad;
+            pctx.fillRect(0, 0, 400, 520);
+
+            // Silhueta clássica de retrato de estúdio
+            pctx.fillStyle = '#4A4A4A';
+            pctx.beginPath();
+            pctx.arc(200, 195, 58, 0, Math.PI * 2);
+            pctx.fill();
+
+            pctx.beginPath();
+            pctx.ellipse(200, 420, 125, 145, 0, Math.PI, 0);
+            pctx.fill();
+
+            pctx.fillStyle = '#737373';
+            pctx.font = 'italic 16px Georgia, serif';
+            pctx.textAlign = 'center';
+            pctx.fillText('Retrato — Jesu Potassi (PHC)', 200, 485);
+
+            const portraitEl = document.getElementById('artist-portrait-img');
+            if (portraitEl) portraitEl.src = pCanvas.toDataURL('image/png');
+        }
+
+        // Permitir que o usuário carregue seu arquivo PNG 290x160 diretamente na moldura
+        const pngUploadInput = document.getElementById('png-upload');
+        if (pngUploadInput) {
+            pngUploadInput.addEventListener('change', function(e) {
+                const file = e.target.files[0];
+                if (!file) return;
+                const reader = new FileReader();
+                reader.onload = function(event) {
+                    document.getElementById('artwork-img').src = event.target.result;
+                    document.getElementById('lightbox-img').src = event.target.result;
+                };
+                reader.readAsDataURL(file);
+            });
+        }
+
+        // Permitir carregar a foto real do artista
+        const portraitUploadInput = document.getElementById('portrait-upload');
+        if (portraitUploadInput) {
+            portraitUploadInput.addEventListener('change', function(e) {
+                const file = e.target.files[0];
+                if (!file) return;
+                const reader = new FileReader();
+                reader.onload = function(event) {
+                    document.getElementById('artist-portrait-img').src = event.target.result;
+                };
+                reader.readAsDataURL(file);
+            });
+        }
+
+        // Controles do Lightbox
+        function openLightbox() {
+            const modal = document.getElementById('lightbox-modal');
+            modal.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeLightbox() {
+            const modal = document.getElementById('lightbox-modal');
+            modal.classList.add('hidden');
+            document.body.style.overflow = '';
+        }
+
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') closeLightbox();
+        });
+
+        // Animação suave de aparição editorial ao rolar
+        function initScrollReveal() {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                    }
+                });
+            }, { threshold: 0.12 });
+
+            document.querySelectorAll('.reveal-element').forEach(el => observer.observe(el));
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            const yearEl = document.getElementById('current-year');
+            if (yearEl) yearEl.textContent = new Date().getFullYear();
+            generateEditorialPlaceholders();
+            initScrollReveal();
+        });
+    </script>
+</body>
+</html>
